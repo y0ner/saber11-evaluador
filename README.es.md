@@ -20,21 +20,16 @@ Al calificar, muestra el total de aciertos, porcentaje, respuestas correctas, in
 
 | Función | Detalle |
 | :--- | :--- |
-| Selector de cuadernillo | Menú `<select>` agrupado con `<optgroup>` por área (Lectura Crítica, Matemáticas, Sociales y Ciudadanas, Ciencias Naturales, Inglés), del más reciente al más antiguo, con título y edición. |
-| Cuadernillo oficial | Enlace externo "Abrir cuadernillo oficial" hacia la URL del PDF oficial (`target="_blank" rel="noopener"`), con icono de enlace externo y dominio visible. |
-| Hoja de respuestas | Vista tipo hoja OMR en varias columnas en escritorio y una en celular. Cada pregunta es un `role="radiogroup"` con las opciones reales de esa pregunta (`A`–`C`, `A`–`D`, `A`–`G` o `A`–`H`); tocar la burbuja marcada la desmarca. |
-| Pregunta a pregunta | Vista enfocada con botones grandes, botones de anterior y siguiente, minimapa y atajos de teclado (`A`–`H`, `1`–`8`, flechas izquierda/derecha y `M` para marcar dudosa). |
-| Marcar dudosa | Permite señalar preguntas para revisar en ambas vistas, con contador en vivo. |
-| Filtros | Filtra la hoja entre Todas, Respondidas, Pendientes y Dudosas. |
-| Progreso y cronómetro | Barra de progreso y cronómetro con iniciar, pausar y reiniciar, guardado junto con las respuestas. |
-| Guardado y migración | Guarda las respuestas en `localStorage` con aviso discreto de "Guardado" y migra al cargar los datos guardados de la versión 1 (`saber11_state_*`). |
-| Calificación | Resumen con aciertos `X de N`, porcentaje, correctas, incorrectas, sin responder y tiempo, sin niveles inventados ni mensajes con umbrales. |
-| Desglose | Tabla de aciertos por afirmación o por nivel MCER (en Inglés); se oculta si el cuadernillo no incluye ninguno. |
-| Detalle por pregunta | Tabla adaptable con número, tu respuesta, clave oficial, resultado y afirmación o nivel, con filtros Todas, Incorrectas, Correctas y Sin responder. |
-| Reintentar y limpiar | Permite volver para corregir respuestas o limpiar el cuadernillo tras confirmar en un `<dialog>` nativo. |
-| Tema | Selector de tema claro, oscuro o del sistema (`prefers-color-scheme`) en la cabecera, guardado sin destello al cargar. |
-| Pie de página | Aviso de proyecto independiente y almacenamiento solo en el navegador, con enlaces al código fuente, `docs/FUENTES.md` y la licencia MIT. |
-| Metadatos y fuente local | Metadatos en español, `theme-color` claro/oscuro, favicon SVG, etiquetas Open Graph, zoom habilitado y tipografía Public Sans incluida localmente. |
+| Cuadernillos oficiales | 12 cuadernillos de Saber 11 del sitio del Icfes, agrupados por área y edición. Cada uno abre su PDF oficial en otra pestaña. |
+| Hoja de respuestas | Hoja tipo OMR con solo las opciones que tiene cada pregunta: A–D en la mayoría de áreas, A–C y A–H en las partes de Inglés. Varias columnas en escritorio, una en el celular. |
+| Pregunta a pregunta | Opciones grandes, anterior y siguiente, mapa de avance y atajos de teclado (`A`–`H`, `1`–`8`, flechas, `M` para marcar dudosa). |
+| Dudosas y filtros | Marca preguntas para revisarlas después y filtra la hoja por respondidas, pendientes o dudosas. |
+| Cronómetro y progreso | Iniciar, pausar y reiniciar; el tiempo se guarda con las respuestas. |
+| Guardado automático | Las respuestas quedan en el navegador entre visitas. Las guardadas con la versión 1.0 se migran al abrir la app. |
+| Calificación | Correctas, incorrectas, sin responder, porcentaje y tiempo. No se estima el puntaje ni el nivel de desempeño oficial. |
+| Desglose | Aciertos por afirmación evaluada o por nivel MCER en Inglés, tal como aparecen en cada cuadernillo. |
+| Detalle por pregunta | Tu respuesta junto a la clave oficial de cada pregunta, con filtros por incorrectas, correctas o sin responder. |
+| Tema claro y oscuro | Sigue la configuración del sistema o una elección manual. |
 
 <p align="center">
   <img src="docs/screenshots/mobile-sheet-light.png" width="260" alt="Hoja de respuestas OMR en celular con tema claro">
@@ -107,8 +102,6 @@ node --test tests/
 Se reciben aportes para reportar errores de transcripción en una clave, incorporar cuadernillos oficiales nuevos del Icfes o corregir fallos respetando la arquitectura sin dependencias. Consulta [CONTRIBUTING.md](CONTRIBUTING.md) para ver las reglas de código, pruebas y commits.
 
 ## Cómo se construyó
-
-La versión 2.0.0 corrigió errores reales de la 1.0.0: separó Inglés en Examen 1 y Examen 2 con opciones reales hasta `H` (antes calificaba solo contra el Examen 2 y solo mostraba A–D), eliminó los niveles de desempeño inventados y retiró los PDF del repositorio.
 
 Un agente jefe (Claude Code) verificó cada PDF y cada clave frente al sitio del Icfes, escribió el extractor y revisó los cambios. Agentes trabajadores de Gemini implementaron la interfaz y la documentación por tareas en ramas y worktrees separados, cada uno mediante un Pull Request revisado. Las capturas del README se obtuvieron directamente de la interfaz real con Chrome headless.
 
