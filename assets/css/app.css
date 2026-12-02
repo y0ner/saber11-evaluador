@@ -827,6 +827,25 @@ a:hover {
   box-shadow: var(--shadow-control);
 }
 
+@media (max-width: 639px) {
+  .seg-group[role='tablist'] {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    width: 100%;
+  }
+
+  .seg-group[role='tablist'] .seg-btn {
+    min-width: 0;
+    padding: var(--space-1);
+  }
+}
+
+@media (max-width: 359px) {
+  .seg-group[role='tablist'] .seg-btn {
+    font-size: var(--text-xs);
+  }
+}
+
 .seg-group-filters {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
