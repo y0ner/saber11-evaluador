@@ -136,39 +136,59 @@ def tabla_de_claves(pdf: Path, examen: int | None) -> tuple[dict[int, dict], int
             examen_actual = int(m.group(1))
         if examen is not None and examen_actual != examen:
             continue
-        # Los bloques separados por líneas vacías contienen una fila y su afirmación.
+        # Cada bloque (separado por líneas vacías) tiene una o varias filas; cada línea de
+        # texto pertenece a la fila más cercana del bloque (la afirmación suele ocupar
+        # una línea arriba, la de la fila y una abajo).
         for bloque in re.split(r"\n\s*\n", bruto):
-            filas, textos = [], []
+            filas: list[tuple[int, int, str, str, str]] = []  # (línea, número, letra, texto, nivel)
+            textos: list[tuple[int, str]] = []
             numero_suelto, letra_suelta = None, None
-            for linea in bloque.splitlines():
+            for i, linea in enumerate(bloque.splitlines()):
                 encontradas = fila(linea)
                 suelto = NUMERO_SIN_LETRA.match(linea)
                 if encontradas:
-                    filas.extend(encontradas)
-                    # El texto de la fila es la parte central de la afirmación: va en su lugar.
-                    textos.extend(t for _, _, t, _ in encontradas if t)
+                    filas.extend((i, n, letra, t, nivel) for n, letra, t, nivel in encontradas)
                 elif suelto:
-                    numero_suelto = int(suelto.group(1))
-                    textos.append(suelto.group(2).strip())
+                    numero_suelto = (i, int(suelto.group(1)))
+                    textos.append((i, suelto.group(2).strip()))
                 elif LETRA_SOLA.match(linea):
                     letra_suelta = linea.strip()
-                elif not RUIDO.search(linea):
-                    textos.append(linea.strip())
+                elif linea.strip() and not RUIDO.search(linea):
+                    textos.append((i, linea.strip()))
             # A veces la letra queda en otra línea del mismo bloque que el número.
             if not filas and numero_suelto is not None and letra_suelta:
-                filas = [(numero_suelto, letra_suelta, "", "")]
-            for numero, letra, _, nivel in filas:
+                filas = [(numero_suelto[0], numero_suelto[1], letra_suelta, "", "")]
+            partes: dict[int, list[tuple[int, str]]] = {n: [] for _, n, _, _, _ in filas}
+            dos_columnas = len({i for i, *_ in filas}) < len(filas)
+            if not dos_columnas:
+                for i, n, _, t, _ in filas:
+                    if t:
+                        partes[n].append((i, t))
+                for j, t in textos:
+                    cercana = min(filas, key=lambda f: (abs(f[0] - j), f[0]))[1] if filas else None
+                    if cercana is not None:
+                        partes[cercana].append((j, t))
+            for _, numero, letra, _, nivel in filas:
                 if numero in claves:
                     continue
                 item = {"key": letra}
                 if nivel:
                     item["nivel"] = nivel
-                elif len(filas) == 1:
-                    afirmacion = limpiar_afirmacion(textos)
+                else:
+                    afirmacion = limpiar_afirmacion([t for _, t in sorted(partes.get(numero, []))])
                     if len(afirmacion) > 15:
                         item["afirmacion"] = afirmacion
                 claves[numero] = item
     return claves, inicio
+
+
+def afirmaciones_confiables(claves: dict[int, dict]) -> bool:
+    """Solo se publican si todas las preguntas tienen una afirmación bien formada."""
+    afirmaciones = [c.get("afirmacion") for c in claves.values()]
+    if not any(afirmaciones):
+        return False
+    return all(a and a[0].isupper() and a.endswith(".") and not re.search(r"\s[A-H]$|\d{2,}\s", a)
+               for a in afirmaciones)
 
 
 # ------------------------------------------------------ opciones por pregunta
@@ -232,6 +252,11 @@ def procesar(fuente: dict) -> dict:
     faltan = [q for q in rango if q not in claves]
     if faltan or len(claves) != esperadas:
         raise ErrorFuente(f"{fuente['id']}: se esperaban {esperadas} claves y se leyeron {len(claves)}; faltan {faltan}")
+    if not afirmaciones_confiables(claves):
+        if any("afirmacion" in c for c in claves.values()):
+            print(f"  aviso: {fuente['id']}: afirmaciones incompletas o mal leídas; no se publican", file=sys.stderr)
+        for c in claves.values():
+            c.pop("afirmacion", None)
     opciones = opciones_por_pregunta(pdf, inicio, fuente.get("examen"), fuente.get("paginas_examen"))
     preguntas = []
     for q in rango:
@@ -246,7 +271,7 @@ def procesar(fuente: dict) -> dict:
             pregunta["nivel"] = item["nivel"]
         preguntas.append(pregunta)
     salida = {k: fuente[k] for k in ("id", "exam", "area", "title", "edition", "year", "url") if k in fuente}
-    for opcional in ("legacy_id", "examen", "kind", "note"):
+    for opcional in ("group", "legacy_id", "examen", "kind", "note"):
         if opcional in fuente:
             salida[opcional] = fuente[opcional]
     salida.update({"sha256": huella, "pages": paginas(pdf), "key_page": inicio,
@@ -262,7 +287,7 @@ def procesar_abierto(fuente: dict) -> dict:
     huella = sha256(pdf)
     if huella != fuente["sha256"]:
         raise ErrorFuente(f"{fuente['id']}: el SHA-256 cambió ({huella}).")
-    salida = {k: fuente[k] for k in ("id", "exam", "area", "title", "edition", "year", "url", "kind", "note") if k in fuente}
+    salida = {k: fuente[k] for k in ("id", "exam", "group", "area", "title", "edition", "year", "url", "kind", "note") if k in fuente}
     salida.update({"sha256": huella, "pages": paginas(pdf), "total_questions": 0, "questions": []})
     return salida
 
