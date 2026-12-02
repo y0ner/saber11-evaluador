@@ -1,6 +1,14 @@
-# OS & Editor files
+# Sistema y editores
 .DS_Store
 Thumbs.db
 *.log
 .vscode/
 .idea/
+
+# PDF descargados por tools/extraer_claves.py (no se versionan: se enlazan)
+.cache/
+__pycache__/
+
+# Vercel
+.vercel
+.env*

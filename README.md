@@ -1,65 +1,114 @@
-<div align="center">
+# Evaluador Saber 11
 
-![Saber 11 Banner](https://capsule-render.vercel.app/api?type=waving&color=1e293b&height=250&section=header&text=Saber%2011&fontSize=80&fontColor=ffffff&animation=fadeIn&fontAlignY=35&desc=Evaluador%20y%20registro%20de%20respuestas%20ICFES&descAlignY=55&descSize=20)
+Web tool for practicing with official Icfes Saber 11 exam booklets on an OMR-style answer sheet and grading responses against published answer keys.
 
-[![Estado del Proyecto](https://img.shields.io/badge/Estado-Activo-success?style=for-the-badge)](https://github.com/y0ner/saber11-evaluador)
-[![Mantenimiento](https://img.shields.io/badge/Mantenimiento-Continuo-blue?style=for-the-badge)](https://github.com/y0ner/saber11-evaluador)
-[![Stack](https://img.shields.io/badge/Stack-HTML%20%C2%B7%20CSS%20%C2%B7%20JavaScript-orange?style=for-the-badge)](https://github.com/y0ner/saber11-evaluador)
+English · [Español](README.es.md)
 
-</div>
+[Website](https://saber11-evaluador.vercel.app) · [Sources](docs/FUENTES.md) · [Changelog](CHANGELOG.md) · [Contributing](CONTRIBUTING.md)
 
-Una aplicación web moderna, interactiva y rápida para practicar con cuadernillos del **ICFES Saber 11** (Lectura Crítica, Matemáticas, Ciencias Naturales, Sociales e Inglés). 
+[![License: MIT](https://img.shields.io/github/license/y0ner/saber11-evaluador)](LICENSE)
 
-Permite registrar tus respuestas pregunta por pregunta y compararlas en tiempo real con la **Tabla de Respuestas Correctas oficial** extraída automáticamente de la última página de cada cuadernillo en PDF.
+![Evaluador Saber 11 OMR answer sheet in desktop light theme](docs/screenshots/desktop-light.png)
 
-![Preview App](vlogo.png)
+## About
 
----
+Evaluador Saber 11 helps students preparing for Colombia's Saber 11 exam practice with official Icfes booklets directly in the browser. You open the official PDF from Icfes alongside the app, record your choices on a digital OMR sheet or one question at a time, and grade the attempt locally.
 
-## 🌟 Características Principales
+After grading, the app reports exact correct, incorrect, and unanswered counts, the overall percentage, and a breakdown by official statement (*afirmación*) or CEFR level (*nivel MCER*) when the booklet provides them. It never estimates official Icfes scores or invented performance tiers, and runs as plain static HTML, CSS, and ES modules with zero dependencies.
 
-- **📚 Todos los Cuadernillos Oficiales Saber 11:**
-  - **Lectura Crítica (2026)**: 49 preguntas
-  - **Matemáticas (2026)**: 50 preguntas
-  - **Ciencias Naturales (2026)**: 50 preguntas
-  - **Sociales y Ciudadanas**: 48 preguntas
-  - **Inglés (2024)**: 25 preguntas
-- **📱 Modo Dual de Respuesta:**
-  - **Hoja OMR (Grid)**: Vista global tipo hoja de respuestas para marcar A, B, C, D de un vistazo.
-  - **Modo Enfoque (Paso a Paso)**: Respuesta individual con atajos de teclado (`1`, `2`, `3`, `4` o `A`, `B`, `C`, `D` y flechas direccionales).
-- **⏱️ Cronómetro Integrado:** Mide el tiempo invertido en cada prueba para mejorar tu velocidad.
-- **📊 Calificación Automática y Desglose Detallado:**
-  - Porcentaje global y nivel de desempeño.
-  - Tabla comparativa por pregunta (*Tu respuesta* vs *Solucionario PDF* vs *Afirmación / Competencia evaluada*).
-  - Filtros para ver rápidamente preguntas incorrectas o sin responder.
-- **💾 Guardado Automático:** Mantiene tus respuestas mediante `localStorage` para no perder el progreso si recargas la página.
+## Features
 
----
+| Function | Details |
+| :--- | :--- |
+| Official booklets | 12 Saber 11 booklets from the Icfes website, grouped by area and edition. Each one opens its official PDF in a new tab. |
+| Answer sheet | An OMR-style sheet with only the options each question really has: A–D in most areas, A–C and A–H in the English parts. Several columns on desktop, one on phones. |
+| One question at a time | Large options, previous and next, a progress map and keyboard shortcuts (`A`–`H`, `1`–`8`, arrow keys, `M` to flag). |
+| Flags and filters | Mark questions to review later and filter the sheet by answered, pending or flagged. |
+| Timer and progress | Start, pause and reset; the time is saved with the answers. |
+| Automatic saving | Answers stay in the browser between visits. Answers saved by version 1.0 are migrated on first load. |
+| Grading | Correct, incorrect and unanswered counts, percentage and time. No official score or performance level is estimated. |
+| Breakdown | Results per statement assessed (*afirmación*) or per CEFR level in English, exactly as listed in each booklet. |
+| Question detail | Your answer next to the official key for every question, filterable by incorrect, correct or unanswered. |
+| Light and dark themes | Follows the system setting or a manual choice. |
 
-## 🚀 Cómo Usarlo
+<p align="center">
+  <img src="docs/screenshots/mobile-sheet-light.png" width="260" alt="Mobile OMR answer sheet in light theme">
+  <img src="docs/screenshots/mobile-focus-dark.png" width="260" alt="Mobile question-by-question view in dark theme">
+  <img src="docs/screenshots/mobile-results-light.png" width="260" alt="Mobile grading results and detail table in light theme">
+</p>
 
-1. **Localmente (Directo):**
-   Clona el repositorio y abre `index.html` en tu navegador favorito:
-   ```bash
-   git clone https://github.com/y0ner/saber11-evaluador.git
-   cd saber11-evaluador
-   ```
-   Simplemente haz doble clic en `index.html` o abre un servidor local:
-   ```bash
-   python3 -m http.server 8080
-   ```
-   Abre [http://localhost:8080](http://localhost:8080) en tu navegador.
+<p align="center">
+  <img src="docs/screenshots/desktop-dark.png" width="420" alt="Desktop OMR answer sheet in dark theme">
+  <img src="docs/screenshots/results-desktop-light.png" width="420" alt="Desktop grading summary and breakdown in light theme">
+</p>
 
----
+## Booklets
 
-## 🛠️ Tecnologías
+The dataset includes 12 booklet entries extracted from 10 official Icfes PDFs (the 2024 and 2021 English PDFs each contain two separate 25-question exams). Full official URLs, page counts, and SHA-256 hashes are listed in [docs/FUENTES.md](docs/FUENTES.md).
 
-- **HTML5 & CSS3 Vanilla** (Diseño Dark Mode moderno, responsive y accesible).
-- **JavaScript (ES6+)** sin dependencias externas pesadas.
-- **Python / pdftotext** para la extracción e ingesta de solucionarios desde PDFs oficiales.
+| Area | Editions | Questions |
+| :--- | :--- | :--- |
+| Lectura Crítica | Sept 2026 (current revision), Feb 2026, June 2021 | 49 per booklet |
+| Matemáticas | March 2026, June 2021 | 50 per booklet |
+| Sociales y Ciudadanas | June 2021 | 48 |
+| Ciencias Naturales | Feb 2026, June 2021 | 50 (2026) / 49 (2021) |
+| Inglés | Sept 2024 (Exam 1 and Exam 2), June 2021 (Exam 1 and Exam 2) | 25 per exam |
 
----
+## How answer keys are verified
 
-<div align="center">
-  <i>Desarrollado y mantenido con estándares de calidad técnica por <a href="https://github.com/y0ner">y0ner</a></i>
-</div>
+Answer keys, per-question option sets, statements, and CEFR levels in `data/cuadernillos.json` and `data/cuadernillos.js` are never edited by hand. [tools/extraer_claves.py](tools/extraer_claves.py) downloads each PDF from the official URL registered in [tools/fuentes.json](tools/fuentes.json), checks its SHA-256 hash, reads the answer key table at the end of the booklet, and verifies every question number and option range.
+
+Run `python3 tools/extraer_claves.py --verificar` to check whether any upstream PDF on the Icfes website changed or moved, and run the Python and Node test suites (`python3 -m unittest discover -s tests` and `node --test tests/*.test.js`) to validate the extracted keys and grading logic.
+
+Official PDFs are not stored in this repository. Icfes terms of use (page 3 of each booklet) allow free academic use with attribution and forbid commercial distribution or transformation. Linking directly to the official URL ensures users always open the current publication: for example, in the September 2026 revision of Lectura Crítica, question 8 changed its official key from `B` to `A`.
+
+## Privacy
+
+- No user accounts, analytics scripts, or third-party cookies.
+- Answers, flagged questions, timer values, and theme preference are saved only in your browser's `localStorage`.
+- All fonts and scripts are served locally with no external CDN requests.
+- The only outbound request happens when you click to open an official PDF on the Icfes website.
+
+## Running locally
+
+The app uses ES modules, which browsers do not load over `file://`. Serve the repository root with any static HTTP server:
+
+```bash
+git clone https://github.com/y0ner/saber11-evaluador.git
+cd saber11-evaluador
+python3 -m http.server 8080
+```
+
+Open `http://localhost:8080` in your browser. Production deploys as a static site on Vercel with no build step ([vercel.json](vercel.json)).
+
+## Updating the answer keys
+
+Regenerating data requires Python 3.10+ and `poppler-utils` (`pdftotext` and `pdfinfo`):
+
+```bash
+python3 tools/extraer_claves.py --verificar
+python3 tools/extraer_claves.py
+```
+
+If Icfes publishes a new booklet or revision, add an entry to [tools/fuentes.json](tools/fuentes.json) with its official URL and SHA-256 hash (`sha256sum file.pdf`), run the extractor, and verify all tests pass:
+
+```bash
+python3 -m unittest discover -s tests
+node --test tests/*.test.js
+```
+
+## Contributing
+
+Contributions are welcome for reporting mismatched keys, adding newly published official Icfes booklets, or fixing bugs within the no-dependency architecture. See [CONTRIBUTING.md](CONTRIBUTING.md) for verification requirements, code rules, and commit guidelines.
+
+## How it was built
+
+A lead agent (Claude Code) verified each PDF and answer key against the Icfes website, wrote the key extractor, and reviewed pull requests. Gemini worker agents implemented the 2.0 interface and documentation across separate task branches and git worktrees, each reviewed via pull request. README screenshots are captured directly from the live interface using headless Chrome.
+
+## Disclaimer and license
+
+This is an independent, free project with no affiliation with Icfes. "Saber 11" and "Icfes" belong to the Instituto Colombiano para la Evaluación de la Educación (Icfes).
+
+- **Source code:** [MIT License](LICENSE).
+- **Public Sans font (`assets/fonts/`):** SIL Open Font License 1.1 ([assets/fonts/OFL.txt](assets/fonts/OFL.txt)).
+- **Booklets, answer keys, and statements:** property of Icfes, used for non-commercial academic practice under its terms of use (see [docs/FUENTES.md](docs/FUENTES.md)).
