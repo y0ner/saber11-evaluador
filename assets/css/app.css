@@ -317,13 +317,15 @@ a:hover {
 }
 
 .header-inner {
-  display: grid;
-  grid-template-columns: 1fr auto;
-  gap: var(--space-3);
+  display: flex;
+  flex-wrap: wrap;
   align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
 }
 
 .brand {
+  order: 1;
   display: inline-flex;
   align-items: center;
   gap: var(--space-2);
@@ -346,33 +348,43 @@ a:hover {
 }
 
 .header-select-wrap {
-  grid-column: 1 / -1;
+  order: 3;
+  flex: 1 0 100%;
   position: relative;
   min-width: 0;
 }
 
 .header-actions {
+  order: 2;
+  margin-left: auto;
   display: flex;
   align-items: center;
   justify-content: flex-end;
   gap: var(--space-2);
 }
 
-@media (min-width: 820px) {
+@media (min-width: 900px) {
   .header-inner {
-    grid-template-columns: auto minmax(0, 1fr) auto;
+    flex-wrap: nowrap;
+    justify-content: flex-start;
     gap: var(--space-4);
   }
 
+  .brand {
+    order: 0;
+    flex-shrink: 0;
+  }
+
   .header-select-wrap {
-    grid-column: 2;
-    max-width: 34rem;
-    justify-self: end;
-    width: 100%;
+    order: 0;
+    flex: 1;
+    max-width: 560px;
   }
 
   .header-actions {
-    grid-column: 3;
+    order: 0;
+    margin-left: auto;
+    flex-shrink: 0;
   }
 }
 
@@ -576,7 +588,7 @@ a:hover {
   background-color: var(--surface);
   border-radius: var(--radius-lg);
   box-shadow: var(--shadow-sheet);
-  padding: var(--space-4);
+  padding: var(--space-3);
   display: flex;
   flex-direction: column;
   gap: var(--space-3);
@@ -813,6 +825,35 @@ a:hover {
   background-color: var(--surface);
   color: var(--ink);
   box-shadow: var(--shadow-control);
+}
+
+.seg-group-filters {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  width: 100%;
+}
+
+.seg-group-filters .seg-btn {
+  min-width: 0;
+  font-size: var(--text-xs);
+  font-weight: 500;
+  letter-spacing: -0.03em;
+  padding: var(--space-1) 2px;
+  white-space: nowrap;
+}
+
+@media (min-width: 640px) {
+  .seg-group-filters {
+    display: inline-flex;
+    width: auto;
+  }
+
+  .seg-group-filters .seg-btn {
+    font-size: var(--text-sm);
+    font-weight: 600;
+    letter-spacing: normal;
+    padding: var(--space-1) var(--space-3);
+  }
 }
 
 .desktop-actions {
@@ -1097,22 +1138,32 @@ a:hover {
   gap: var(--space-3);
 }
 
+.focus-options.is-many {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--space-2);
+}
+
 @media (min-width: 640px) {
-  .focus-options {
+  .focus-options,
+  .focus-options.is-many {
     grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: var(--space-3);
+  }
+
+  .focus-options.is-three {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 }
 
 .focus-opt-btn {
-  min-height: 3.75rem;
-  padding: var(--space-3) var(--space-4);
+  min-height: 4.5rem;
+  padding: var(--space-3);
   background-color: var(--surface);
   border: 1.5px solid var(--border-strong);
   border-radius: var(--radius-md);
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  gap: var(--space-2);
+  justify-content: center;
   cursor: pointer;
   transition-property: background-color, border-color, color, transform;
   transition-duration: var(--duration);
@@ -1128,20 +1179,14 @@ a:hover {
   transform: scale(0.96);
 }
 
-.focus-opt-main {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--space-3);
-}
-
 .focus-bubble {
-  width: 2.125rem;
-  height: 2.125rem;
+  width: 2.75rem;
+  height: 2.75rem;
   border-radius: var(--radius-full);
   border: 1.5px solid var(--border-strong);
   background-color: var(--surface-subtle);
   color: var(--ink);
-  font-size: var(--text-base);
+  font-size: var(--text-lg);
   font-weight: 700;
   display: inline-flex;
   align-items: center;
@@ -1162,16 +1207,6 @@ a:hover {
   color: var(--on-accent);
 }
 
-.kbd-hint {
-  font-size: var(--text-xs);
-  font-weight: 600;
-  color: var(--ink-muted);
-  padding: 2px var(--space-2);
-  border-radius: var(--radius-sm);
-  background-color: var(--surface-subtle);
-  border: 1px solid var(--border);
-}
-
 .focus-nav {
   display: flex;
   flex-direction: column;
@@ -1188,6 +1223,15 @@ a:hover {
   margin: 0;
   font-size: var(--text-xs);
   color: var(--ink-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+@media (pointer: coarse) {
+  .keyboard-legend {
+    display: none;
+  }
 }
 
 .minimap {
@@ -1268,11 +1312,11 @@ a:hover {
   background-color: var(--surface);
   border-radius: var(--radius-lg);
   box-shadow: var(--shadow-sheet);
-  padding: var(--space-4);
+  padding: var(--space-3);
   display: flex;
   flex-direction: column;
   gap: var(--space-5);
-  scroll-margin-top: var(--space-4);
+  scroll-margin-top: 5.5rem;
 }
 
 @media (min-width: 640px) {
@@ -1300,6 +1344,8 @@ a:hover {
 .results-title {
   font-size: var(--text-xl);
   font-weight: 700;
+  border-radius: var(--radius-sm);
+  scroll-margin-top: 5.5rem;
 }
 
 .results-subtitle {

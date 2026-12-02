@@ -260,6 +260,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const focusMinimap = document.getElementById('focus-minimap');
 
   const viewResults = document.getElementById('view-results');
+  const resultsTitle = document.getElementById('results-title');
   const resultsBookletMeta = document.getElementById('results-booklet-meta');
   const retryBtn = document.getElementById('retry-btn');
   const resultsFraction = document.getElementById('results-fraction');
@@ -318,6 +319,10 @@ document.addEventListener('DOMContentLoaded', () => {
     actualizarIndicadorGuardado(ok);
   }
 
+  function comportamientoDesplazamiento() {
+    return window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth';
+  }
+
   function poblarSelector() {
     bookletSelect.innerHTML = '';
     for (const grupo of gruposSelect) {
@@ -326,7 +331,7 @@ document.addEventListener('DOMContentLoaded', () => {
       for (const b of grupo.booklets) {
         const option = document.createElement('option');
         option.value = b.id;
-        option.textContent = `${b.title} (${b.edition})`;
+        option.textContent = b.area && b.edition ? `${b.area} · ${b.edition}` : b.title || b.id;
         optgroup.appendChild(option);
       }
       bookletSelect.appendChild(optgroup);
@@ -570,36 +575,29 @@ document.addEventListener('DOMContentLoaded', () => {
     focusFlagLabel.textContent = dudosa ? 'Dudosa marcada' : 'Marcar dudosa';
 
     focusOptions.innerHTML = '';
-    pregunta.options.forEach((letra, idx) => {
+    focusOptions.classList.toggle('is-many', pregunta.options.length > 4);
+    focusOptions.classList.toggle('is-three', pregunta.options.length === 3);
+
+    for (const letra of pregunta.options) {
       const marcada = seleccionada === letra;
       const btn = document.createElement('button');
       btn.type = 'button';
       btn.className = 'focus-opt-btn';
       btn.setAttribute('role', 'radio');
       btn.setAttribute('aria-checked', marcada ? 'true' : 'false');
-
-      const main = document.createElement('span');
-      main.className = 'focus-opt-main';
+      btn.setAttribute('aria-label', `Opción ${letra}`);
 
       const burbuja = document.createElement('span');
       burbuja.className = 'focus-bubble';
+      burbuja.setAttribute('aria-hidden', 'true');
       burbuja.textContent = letra;
 
-      const texto = document.createElement('span');
-      texto.textContent = `Opción ${letra}`;
-
-      main.append(burbuja, texto);
-
-      const hint = document.createElement('span');
-      hint.className = 'kbd-hint tabular';
-      hint.textContent = `${idx + 1} · ${letra}`;
-
-      btn.append(main, hint);
+      btn.appendChild(burbuja);
       btn.addEventListener('click', () => {
         alternarRespuesta(pregunta.n, letra);
       });
       focusOptions.appendChild(btn);
-    });
+    }
 
     focusPrevBtn.disabled = focusIndex === 0;
     focusNextBtn.disabled = focusIndex === preguntas.length - 1;
@@ -608,7 +606,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const ultimaLetra = pregunta.options[pregunta.options.length - 1];
     const maxNum = pregunta.options.length;
     focusKbdLegend.textContent =
-      `Atajos: teclas ${primeraLetra}–${ultimaLetra} o 1–${maxNum} para marcar, flechas izquierda/derecha para cambiar de pregunta y M para marcar dudosa.`;
+      `Atajos: ${primeraLetra}–${ultimaLetra} o 1–${maxNum} marcar · Flechas cambiar · M dudosa`;
 
     focusMinimap.innerHTML = '';
     preguntas.forEach((item, idx) => {
@@ -752,7 +750,7 @@ document.addEventListener('DOMContentLoaded', () => {
       tdNum.className = 'tabular';
       tdNum.dataset.label = 'Pregunta';
       const strongNum = document.createElement('strong');
-      strongNum.textContent = `#${item.n}`;
+      strongNum.textContent = String(item.n);
       tdNum.appendChild(strongNum);
 
       const tdResp = document.createElement('td');
@@ -811,7 +809,8 @@ document.addEventListener('DOMContentLoaded', () => {
     }
     actualizarResultados();
     viewResults.classList.remove('hidden');
-    viewResults.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    viewResults.scrollIntoView({ behavior: comportamientoDesplazamiento(), block: 'start' });
+    resultsTitle.focus({ preventScroll: true });
   }
 
   function abrirConfirmacionLimpiar() {
@@ -918,7 +917,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
   retryBtn.addEventListener('click', () => {
     viewResults.classList.add('hidden');
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+    window.scrollTo({ top: 0, behavior: comportamientoDesplazamiento() });
   });
 
   document.querySelectorAll('.res-filter-btn').forEach((btn) => {

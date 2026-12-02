@@ -38,13 +38,6 @@
         <h1 class="brand-name">Evaluador Saber 11</h1>
       </div>
 
-      <div class="header-actions">
-        <button id="theme-toggle-btn" type="button" class="btn btn-secondary theme-btn" aria-label="Cambiar tema de color">
-          <span id="theme-icon-slot" aria-hidden="true"></span>
-          <span id="theme-label" class="theme-label">Sistema</span>
-        </button>
-      </div>
-
       <div class="header-select-wrap">
         <label for="cuadernillo-select" class="sr-only">Seleccionar cuadernillo</label>
         <select id="cuadernillo-select" class="select-input" disabled>
@@ -53,6 +46,13 @@
         <svg class="icon select-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <polyline points="6 9 12 15 18 9"></polyline>
         </svg>
+      </div>
+
+      <div class="header-actions">
+        <button id="theme-toggle-btn" type="button" class="btn btn-secondary theme-btn" aria-label="Cambiar tema de color">
+          <span id="theme-icon-slot" aria-hidden="true"></span>
+          <span id="theme-label" class="theme-label">Sistema</span>
+        </button>
       </div>
     </div>
   </header>
@@ -100,7 +100,8 @@
 
           <div class="toolbar-metrics">
             <span class="metric-chip tabular">
-              <strong id="answered-count">0</strong>/<span id="total-count">0</span> respondidas
+              <span><strong id="answered-count">0</strong>/<span id="total-count">0</span></span>
+              <span>respondidas</span>
             </span>
             <span class="metric-chip metric-chip-flagged tabular">
               Dudosas: <strong id="flagged-count">0</strong>
@@ -139,7 +140,7 @@
               </button>
             </div>
 
-            <div id="grid-filter-group" class="seg-group" role="group" aria-label="Filtrar preguntas">
+            <div id="grid-filter-group" class="seg-group seg-group-filters" role="group" aria-label="Filtrar preguntas">
               <button type="button" class="seg-btn filter-btn" data-filter="all" aria-pressed="true">Todas</button>
               <button type="button" class="seg-btn filter-btn" data-filter="answered" aria-pressed="false">Respondidas</button>
               <button type="button" class="seg-btn filter-btn" data-filter="pending" aria-pressed="false">Pendientes</button>
@@ -196,7 +197,7 @@
       <section id="view-results" class="results-panel hidden" aria-label="Resultados">
         <div class="results-header">
           <div class="results-headline">
-            <h2 class="results-title">Resultados</h2>
+            <h2 id="results-title" class="results-title" tabindex="-1">Resultados</h2>
             <p id="results-booklet-meta" class="results-subtitle"></p>
           </div>
           <button id="retry-btn" type="button" class="btn btn-secondary">Reintentar</button>
@@ -250,7 +251,7 @@
         <div class="results-block">
           <div class="results-block-header">
             <h3 class="section-heading">Detalle por pregunta</h3>
-            <div id="results-filter-group" class="seg-group" role="group" aria-label="Filtrar detalle de preguntas">
+            <div id="results-filter-group" class="seg-group seg-group-filters" role="group" aria-label="Filtrar detalle de preguntas">
               <button type="button" class="seg-btn res-filter-btn" data-res-filter="all" aria-pressed="true">Todas</button>
               <button type="button" class="seg-btn res-filter-btn" data-res-filter="incorrecta" aria-pressed="false">Incorrectas</button>
               <button type="button" class="seg-btn res-filter-btn" data-res-filter="correcta" aria-pressed="false">Correctas</button>
@@ -272,8 +273,8 @@
 
   <div id="mobile-bar" class="mobile-bar hidden">
     <button id="mobile-clear-btn" type="button" class="btn btn-secondary">Limpiar</button>
-    <button id="mobile-grade-btn" type="button" class="btn btn-primary tabular">
-      Calificar (<span id="mobile-ans-count">0</span>/<span id="mobile-total-count">0</span>)
+    <button id="mobile-grade-btn" type="button" class="btn btn-primary">
+      <span>Calificar <span class="tabular"><span id="mobile-ans-count">0</span>/<span id="mobile-total-count">0</span></span></span>
     </button>
   </div>
 
