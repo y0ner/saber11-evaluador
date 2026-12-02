@@ -20,7 +20,7 @@
           document.documentElement.setAttribute('data-theme', tema);
         }
       } catch (e) {
-        /* Ignorar si el navegador restringe localStorage. */
+        document.documentElement.removeAttribute('data-theme');
       }
     })();
   </script>
