@@ -1,0 +1,11 @@
+.cache
+tools
+tests
+docs
+.github
+AGENTS.md
+CONTRIBUTING.md
+CHANGELOG.md
+README.md
+README.es.md
+package.json

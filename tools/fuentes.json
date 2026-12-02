@@ -1,0 +1,167 @@
+{
+  "exam": "Saber 11",
+  "pagina_oficial": "https://www.icfes.gov.co/caja-de-herramientas-saber-11/practica/",
+  "cuadernillos": [
+    {
+      "id": "lectura_critica_2026_sep",
+      "exam": "Saber 11",
+      "area": "Lectura Crítica",
+      "title": "Lectura Crítica · Saber 11 · 2026",
+      "edition": "Septiembre de 2026 (revisión vigente)",
+      "year": 2026,
+      "url": "https://www.icfes.gov.co/wp-content/uploads/2026/10/09-Sept-cuadernillo-preguntas-lectura-critica-saber-11-2026.pdf",
+      "archivo": "09-Sept-cuadernillo-preguntas-lectura-critica-saber-11-2026.pdf",
+      "sha256": "086dadbcc8d25a1c7a33d62e0f5397b1bf8a60d285b349e26e3ddf25fe1f41ec",
+      "preguntas": 49
+    },
+    {
+      "id": "lectura_critica_2026_feb",
+      "exam": "Saber 11",
+      "area": "Lectura Crítica",
+      "title": "Lectura Crítica · Saber 11 · 2026 (febrero)",
+      "edition": "Febrero de 2026",
+      "year": 2026,
+      "url": "https://www.icfes.gov.co/wp-content/uploads/2026/03/16-feb-cuadernillo-de-preguntas-lectura-critica-saber-11-2026.pdf",
+      "archivo": "16-feb-cuadernillo-de-preguntas-lectura-critica-saber-11-2026.pdf",
+      "sha256": "fcaf7be0b06490bd071d5bf307ec2dafdf3602bf0b4a036700c01aa93ccc73ac",
+      "preguntas": 49,
+      "legacy_id": "lectura_critica"
+    },
+    {
+      "id": "matematicas_2026",
+      "exam": "Saber 11",
+      "area": "Matemáticas",
+      "title": "Matemáticas · Saber 11 · 2026",
+      "edition": "Marzo de 2026",
+      "year": 2026,
+      "url": "https://www.icfes.gov.co/wp-content/uploads/2026/04/09-Marzo_Cuadernillo-de-Preguntas-Matematicas-Saber-11-2026.pdf",
+      "archivo": "09-Marzo_Cuadernillo-de-Preguntas-Matematicas-Saber-11-2026.pdf",
+      "sha256": "6be1c518ce557b4fd25d181be4741ea3873a2e156379a4b4b83f174f7987d0be",
+      "preguntas": 50,
+      "legacy_id": "matematicas"
+    },
+    {
+      "id": "ciencias_naturales_2026",
+      "exam": "Saber 11",
+      "area": "Ciencias Naturales",
+      "title": "Ciencias Naturales · Saber 11 · 2026",
+      "edition": "Febrero de 2026",
+      "year": 2026,
+      "url": "https://www.icfes.gov.co/wp-content/uploads/2026/03/24-feb-cuadernillo-preguntas-ciencias-naturales-saber-11-2026.pdf",
+      "archivo": "24-feb-cuadernillo-preguntas-ciencias-naturales-saber-11-2026.pdf",
+      "sha256": "87897059d816fd69420ca074ba914003cc97ff461a55748ecbf977c70dc0174d",
+      "preguntas": 50,
+      "legacy_id": "ciencias_naturales"
+    },
+    {
+      "id": "ingles_2024_examen_1",
+      "exam": "Saber 11",
+      "area": "Inglés",
+      "title": "Inglés · Saber 11 · 2024 · Examen 1",
+      "edition": "Septiembre de 2024 · Examen 1",
+      "year": 2024,
+      "url": "https://www.icfes.gov.co/wp-content/uploads/2025/12/16-octubre-cuadernillo-ingles-saber-11-2024.pdf",
+      "archivo": "16-octubre-cuadernillo-ingles-saber-11-2024.pdf",
+      "sha256": "e55934a33ed9c246c8509ace51c285fdea424600cee6e89c2c84c080f704bdaf",
+      "preguntas": 25,
+      "examen": 1
+    },
+    {
+      "id": "ingles_2024_examen_2",
+      "exam": "Saber 11",
+      "area": "Inglés",
+      "title": "Inglés · Saber 11 · 2024 · Examen 2",
+      "edition": "Septiembre de 2024 · Examen 2",
+      "year": 2024,
+      "url": "https://www.icfes.gov.co/wp-content/uploads/2025/12/16-octubre-cuadernillo-ingles-saber-11-2024.pdf",
+      "archivo": "16-octubre-cuadernillo-ingles-saber-11-2024.pdf",
+      "sha256": "e55934a33ed9c246c8509ace51c285fdea424600cee6e89c2c84c080f704bdaf",
+      "preguntas": 25,
+      "legacy_id": "ingles",
+      "examen": 2
+    },
+    {
+      "id": "sociales_2021",
+      "exam": "Saber 11",
+      "area": "Sociales y Ciudadanas",
+      "title": "Sociales y Ciudadanas · Saber 11 · 2021",
+      "edition": "Junio de 2021",
+      "year": 2021,
+      "url": "http://icfes.acendra.com.co/wp-content/uploads/2024/12/06_PRACTICA_SOCIALES.pdf",
+      "archivo": "06_PRACTICA_SOCIALES.pdf",
+      "sha256": "1117639028995f7ca31acdfa54b774a3d2d2dd2dc5d0b93bc3d320249127efed",
+      "preguntas": 48,
+      "legacy_id": "sociales"
+    },
+    {
+      "id": "lectura_critica_2021",
+      "exam": "Saber 11",
+      "area": "Lectura Crítica",
+      "title": "Lectura Crítica · Saber 11 · 2021",
+      "edition": "Junio de 2021",
+      "year": 2021,
+      "url": "http://icfes.acendra.com.co/wp-content/uploads/2024/12/02_PRACTICA_LECTURA.pdf",
+      "archivo": "02_PRACTICA_LECTURA.pdf",
+      "sha256": "8983f8404e8ece8e622ae4ec0a60c0e27a6f6b4687faecd9d5682a67abcb3c9f",
+      "preguntas": 49
+    },
+    {
+      "id": "matematicas_2021",
+      "exam": "Saber 11",
+      "area": "Matemáticas",
+      "title": "Matemáticas · Saber 11 · 2021",
+      "edition": "Junio de 2021",
+      "year": 2021,
+      "url": "http://icfes.acendra.com.co/wp-content/uploads/2024/12/04_PRACTICA_MATEMATICAS.pdf",
+      "archivo": "04_PRACTICA_MATEMATICAS.pdf",
+      "sha256": "a5fb6a2103024d3037715240c65ae4ff3b9e24405da13bef9132e33cf31724dd",
+      "preguntas": 50
+    },
+    {
+      "id": "ciencias_naturales_2021",
+      "exam": "Saber 11",
+      "area": "Ciencias Naturales",
+      "title": "Ciencias Naturales · Saber 11 · 2021",
+      "edition": "Junio de 2021",
+      "year": 2021,
+      "url": "http://icfes.acendra.com.co/wp-content/uploads/2024/12/08_PRACTICA_CIENCIAS.pdf",
+      "archivo": "08_PRACTICA_CIENCIAS.pdf",
+      "sha256": "36b7077501dc0f57a049a29504a698e9d77a8f5429f5f03cce3644c4076e342b",
+      "preguntas": 49
+    },
+    {
+      "id": "ingles_2021_examen_1",
+      "exam": "Saber 11",
+      "area": "Inglés",
+      "title": "Inglés · Saber 11 · 2021 · Examen 1",
+      "edition": "Junio de 2021 · Examen 1",
+      "year": 2021,
+      "url": "http://icfes.acendra.com.co/wp-content/uploads/2024/12/10_PRACTICA_INGLES.pdf",
+      "archivo": "10_PRACTICA_INGLES.pdf",
+      "sha256": "03d7b903c0c3e6c2a3ba39f8ab0bb8c84c449a346d42667b084d4591e14c622f",
+      "preguntas": 25,
+      "examen": 1,
+      "paginas_examen": [
+        5,
+        11
+      ]
+    },
+    {
+      "id": "ingles_2021_examen_2",
+      "exam": "Saber 11",
+      "area": "Inglés",
+      "title": "Inglés · Saber 11 · 2021 · Examen 2",
+      "edition": "Junio de 2021 · Examen 2",
+      "year": 2021,
+      "url": "http://icfes.acendra.com.co/wp-content/uploads/2024/12/10_PRACTICA_INGLES.pdf",
+      "archivo": "10_PRACTICA_INGLES.pdf",
+      "sha256": "03d7b903c0c3e6c2a3ba39f8ab0bb8c84c449a346d42667b084d4591e14c622f",
+      "preguntas": 25,
+      "examen": 2,
+      "paginas_examen": [
+        13,
+        21
+      ]
+    }
+  ]
+}
