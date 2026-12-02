@@ -20,21 +20,16 @@ After grading, the app reports exact correct, incorrect, and unanswered counts, 
 
 | Function | Details |
 | :--- | :--- |
-| Booklet selector | `<select>` grouped with `<optgroup>` by area (Lectura Crítica, Matemáticas, Sociales y Ciudadanas, Ciencias Naturales, Inglés), sorted newest to oldest with title and edition. |
-| Official booklet link | External link ("Abrir cuadernillo oficial") pointing to the official PDF URL (`target="_blank" rel="noopener"`), showing an external-link icon and source domain. |
-| OMR answer sheet | Multi-column bubble grid on desktop and single column on mobile. Each question is a `role="radiogroup"` rendering only its valid options (`A`–`C`, `A`–`D`, `A`–`G`, or `A`–`H`); clicking a selected bubble clears it. |
-| Question-by-question view | Single-question mode with large option buttons, previous/next navigation, minimap, and keyboard shortcuts (`A`–`H`, `1`–`8`, Left/Right arrows, `M` to flag). |
-| Flag for review | Toggle uncertain questions in both sheet and focused views, with a live counter. |
-| Sheet filters | Filter visible questions by All, Answered, Pending, or Flagged. |
-| Progress and timer | Progress bar and elapsed timer with start, pause, and reset, persisted alongside the booklet answers. |
-| Auto-save and migration | Saves answers in browser `localStorage` with a save indicator and migrates v1 storage keys (`saber11_state_*`) on load. |
-| Grading summary | Reports `X of N` correct answers, percentage, correct, incorrect, unanswered counts, and elapsed time, with no invented performance tiers. |
-| Category breakdown | Accuracy table grouped by official statement (*afirmación*) or CEFR level (*nivel MCER*) when present in the booklet; omitted otherwise. |
-| Item-by-item detail | Responsive table listing question number, your answer, official key, result, and statement or level, filterable by All, Incorrect, Correct, or Unanswered. |
-| Retry and clear | Return from results to edit answers, or clear a booklet after confirming in a native `<dialog>` prompt. |
-| Theme toggle | Light, Dark, or System (`prefers-color-scheme`) selector in the header, saved across visits without flash on load. |
-| Independence notice | Footer stating the project is independent from Icfes and stores answers locally, linking source code, `docs/FUENTES.md`, and the MIT license. |
-| Metadata and local fonts | Spanish metadata, light/dark `theme-color`, SVG favicon, Open Graph tags, pinch-zoom enabled, and locally bundled Public Sans font. |
+| Official booklets | 12 Saber 11 booklets from the Icfes website, grouped by area and edition. Each one opens its official PDF in a new tab. |
+| Answer sheet | An OMR-style sheet with only the options each question really has: A–D in most areas, A–C and A–H in the English parts. Several columns on desktop, one on phones. |
+| One question at a time | Large options, previous and next, a progress map and keyboard shortcuts (`A`–`H`, `1`–`8`, arrow keys, `M` to flag). |
+| Flags and filters | Mark questions to review later and filter the sheet by answered, pending or flagged. |
+| Timer and progress | Start, pause and reset; the time is saved with the answers. |
+| Automatic saving | Answers stay in the browser between visits. Answers saved by version 1.0 are migrated on first load. |
+| Grading | Correct, incorrect and unanswered counts, percentage and time. No official score or performance level is estimated. |
+| Breakdown | Results per statement assessed (*afirmación*) or per CEFR level in English, exactly as listed in each booklet. |
+| Question detail | Your answer next to the official key for every question, filterable by incorrect, correct or unanswered. |
+| Light and dark themes | Follows the system setting or a manual choice. |
 
 <p align="center">
   <img src="docs/screenshots/mobile-sheet-light.png" width="260" alt="Mobile OMR answer sheet in light theme">
@@ -107,8 +102,6 @@ node --test tests/
 Contributions are welcome for reporting mismatched keys, adding newly published official Icfes booklets, or fixing bugs within the no-dependency architecture. See [CONTRIBUTING.md](CONTRIBUTING.md) for verification requirements, code rules, and commit guidelines.
 
 ## How it was built
-
-Version 2.0.0 fixed critical issues from 1.0.0: separating Inglés into Exam 1 and Exam 2 with options up to `H` instead of grading only against Exam 2 with fixed `A`–`D` bubbles, removing invented performance tiers, and removing bundled PDFs from the repository.
 
 A lead agent (Claude Code) verified each PDF and answer key against the Icfes website, wrote the key extractor, and reviewed pull requests. Gemini worker agents implemented the 2.0 interface and documentation across separate task branches and git worktrees, each reviewed via pull request. README screenshots are captured directly from the live interface using headless Chrome.
 
