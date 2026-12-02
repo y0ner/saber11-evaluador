@@ -535,6 +535,12 @@ a:hover {
   gap: var(--space-4);
 }
 
+.workspace-content {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
 .state-banner {
   background-color: var(--surface);
   border-radius: var(--radius-lg);
@@ -844,14 +850,19 @@ a:hover {
 }
 
 @media (min-width: 760px) {
+  .omr-grid.omr-grid-compact {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 960px) {
   .omr-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 
 @media (min-width: 1080px) {
-  .omr-grid[data-max-options='4'],
-  .omr-grid[data-max-options='3'] {
+  .omr-grid.omr-grid-compact {
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 }
@@ -995,6 +1006,10 @@ a:hover {
   flex-direction: column;
   align-items: center;
   gap: var(--space-3);
+}
+
+.empty-filter-msg p {
+  margin: 0;
 }
 
 /* --------------------------------------------------------------------------

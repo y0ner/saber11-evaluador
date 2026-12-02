@@ -1,215 +1,308 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
-  <title>Saber 11 - Evaluador & Registro de Respuestas ICFES</title>
-  <meta name="description" content="App para registrar respuestas de cuadernillos Saber 11 y compararlas automáticamente con el solucionario oficial.">
-  <meta name="theme-color" content="#0b0f19">
-  <meta name="apple-mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-  <link rel="stylesheet" href="styles.css">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Evaluador Saber 11</title>
+  <meta name="description" content="Hoja de respuestas digital para practicar con cuadernillos oficiales del Icfes Saber 11 y verificar tus aciertos con las claves publicadas.">
+  <meta name="theme-color" media="(prefers-color-scheme: light)" content="#F7F5F0">
+  <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#15171B">
+  <link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Evaluador Saber 11">
+  <meta property="og:description" content="Hoja de respuestas digital para practicar con cuadernillos oficiales del Icfes Saber 11 y verificar tus aciertos con las claves publicadas.">
+  <meta property="og:url" content="https://saber11-evaluador.vercel.app/">
+  <script>
+    (function () {
+      try {
+        var tema = localStorage.getItem('saber11:v2:tema');
+        if (tema === 'light' || tema === 'dark') {
+          document.documentElement.setAttribute('data-theme', tema);
+        }
+      } catch (e) {
+        /* Ignorar si el navegador restringe localStorage. */
+      }
+    })();
+  </script>
+  <link rel="stylesheet" href="assets/css/app.css">
 </head>
 <body>
-
-  <!-- App Header -->
-  <header class="app-header">
-    <div class="container header-content">
+  <header class="site-header">
+    <div class="container header-inner">
       <div class="brand">
-        <div class="brand-icon">📝</div>
-        <div>
-          <h1 class="brand-title">Saber 11 Evaluador</h1>
-          <p class="brand-subtitle">Cuadernillos ICFES & Solucionario</p>
-        </div>
+        <svg class="brand-mark" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+          <rect x="2" y="2" width="28" height="28" rx="7" fill="var(--accent)"></rect>
+          <circle cx="16" cy="16" r="9.5" stroke="var(--on-accent)" stroke-width="1.75" stroke-opacity="0.45"></circle>
+          <circle cx="16" cy="16" r="6" fill="var(--on-accent)"></circle>
+        </svg>
+        <h1 class="brand-name">Evaluador Saber 11</h1>
       </div>
 
-      <div class="header-controls">
-        <div class="select-wrapper">
-          <select id="cuadernillo-select" class="select-input" aria-label="Seleccionar Cuadernillo">
-            <!-- Populated via JS -->
-          </select>
-        </div>
+      <div class="header-actions">
+        <button id="theme-toggle-btn" type="button" class="btn btn-secondary theme-btn" aria-label="Cambiar tema de color">
+          <span id="theme-icon-slot" aria-hidden="true"></span>
+          <span id="theme-label" class="theme-label">Sistema</span>
+        </button>
+      </div>
 
-        <div class="timer-widget">
-          <span>⏱️</span>
-          <span id="timer-display" class="timer-time">00:00:00</span>
-          <button id="timer-toggle-btn" class="btn-icon" title="Iniciar/Pausar Cronómetro">▶️</button>
-          <button id="timer-reset-btn" class="btn-icon" title="Reiniciar Cronómetro">🔄</button>
-        </div>
-
-        <a id="open-pdf-link" class="pdf-btn" href="#" target="_blank" title="Abrir PDF en una pestaña nueva">
-          📄 PDF
-        </a>
+      <div class="header-select-wrap">
+        <label for="cuadernillo-select" class="sr-only">Seleccionar cuadernillo</label>
+        <select id="cuadernillo-select" class="select-input" disabled>
+          <option value="">Cargando cuadernillos...</option>
+        </select>
+        <svg class="icon select-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <polyline points="6 9 12 15 18 9"></polyline>
+        </svg>
       </div>
     </div>
   </header>
 
-  <main class="container dashboard-grid">
+  <main class="container workspace">
+    <section id="state-loading" class="state-banner" aria-live="polite">
+      <p>Cargando cuadernillos...</p>
+    </section>
 
-    <!-- Top Control Bar / Progress Card -->
-    <div class="toolbar-card">
-      <div class="progress-header">
-        <div>
-          <strong id="active-booklet-name">Lectura Crítica - Saber 11 (2026)</strong>
-          <span id="active-booklet-count" class="text-muted">(49 preguntas)</span>
+    <section id="state-error" class="state-banner state-banner-error hidden" role="alert">
+      <h2>No se pudieron cargar los cuadernillos</h2>
+      <p>Verifica que el archivo <code>data/cuadernillos.js</code> esté disponible y vuelve a cargar la página.</p>
+    </section>
+
+    <div id="workspace-content" class="workspace-content hidden">
+      <p id="intro-line" class="intro-line">
+        Elige un cuadernillo, abre el PDF oficial y marca tus respuestas aquí; se guardan automáticamente en este navegador.
+      </p>
+
+      <section class="toolbar" aria-label="Controles del cuadernillo">
+        <div class="toolbar-top">
+          <div class="booklet-heading">
+            <div class="booklet-title-row">
+              <h2 id="active-booklet-title" class="booklet-title"></h2>
+              <span id="active-booklet-edition" class="booklet-edition"></span>
+            </div>
+            <div class="booklet-links-row">
+              <a id="official-pdf-link" class="official-link" href="#" target="_blank" rel="noopener">
+                <span>Abrir cuadernillo oficial</span>
+                <span id="official-pdf-domain" class="official-domain"></span>
+                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M14 4h6v6"></path>
+                  <path d="M10 14L20 4"></path>
+                  <path d="M20 14v4a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h4"></path>
+                </svg>
+              </a>
+              <span id="save-status" class="save-status" data-state="idle" aria-live="polite">
+                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polyline points="20 6 9 17 4 12"></polyline>
+                </svg>
+                <span id="save-status-text">Guardado</span>
+              </span>
+            </div>
+          </div>
+
+          <div class="toolbar-metrics">
+            <span class="metric-chip tabular">
+              <strong id="answered-count">0</strong>/<span id="total-count">0</span> respondidas
+            </span>
+            <span class="metric-chip metric-chip-flagged tabular">
+              Dudosas: <strong id="flagged-count">0</strong>
+            </span>
+            <div class="timer-box">
+              <svg class="icon timer-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="9"></circle>
+                <polyline points="12 7 12 12 15.5 14"></polyline>
+              </svg>
+              <span id="timer-display" class="timer-value tabular" aria-label="Cronómetro">00:00:00</span>
+              <button id="timer-toggle-btn" type="button" class="btn-icon" aria-label="Iniciar cronómetro" title="Iniciar cronómetro">
+                <span id="timer-toggle-icon" aria-hidden="true"></span>
+              </button>
+              <button id="timer-reset-btn" type="button" class="btn-icon" aria-label="Reiniciar cronómetro" title="Reiniciar cronómetro">
+                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M3 12a9 9 0 1 0 3-6.7L3 8"></path>
+                  <polyline points="3 3 3 8 8 8"></polyline>
+                </svg>
+              </button>
+            </div>
+          </div>
         </div>
-        <div class="progress-stats">
-          <span id="save-status" class="save-status-badge">🟢 Guardado automático</span>
-          <span class="stat-pill"><span id="answered-count">0</span>/ <span id="total-count">49</span></span>
-          <span class="stat-pill">🚩 <strong id="flagged-count">0</strong></span>
+
+        <div id="progress-bar" class="progress-track" role="progressbar" aria-label="Progreso del cuadernillo" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+          <div id="progress-fill" class="progress-fill"></div>
         </div>
-      </div>
 
-      <div class="progress-bar-bg">
-        <div id="progress-fill" class="progress-bar-fill"></div>
-      </div>
+        <div class="toolbar-controls">
+          <div class="controls-left">
+            <div class="seg-group" role="tablist" aria-label="Vista de respuestas">
+              <button id="tab-grid" type="button" class="seg-btn" role="tab" aria-selected="true" aria-controls="view-grid">
+                Hoja de respuestas
+              </button>
+              <button id="tab-focus" type="button" class="seg-btn" role="tab" aria-selected="false" aria-controls="view-focus">
+                Pregunta a pregunta
+              </button>
+            </div>
 
-      <div class="toolbar-actions">
-        <!-- Mode Switch Tabs -->
-        <div class="tab-group" role="tablist">
-          <button id="tab-grid" class="tab-btn active" role="tab" aria-selected="true">
-            <span>📱</span> Hoja OMR (Grid)
+            <div id="grid-filter-group" class="seg-group" role="group" aria-label="Filtrar preguntas">
+              <button type="button" class="seg-btn filter-btn" data-filter="all" aria-pressed="true">Todas</button>
+              <button type="button" class="seg-btn filter-btn" data-filter="answered" aria-pressed="false">Respondidas</button>
+              <button type="button" class="seg-btn filter-btn" data-filter="pending" aria-pressed="false">Pendientes</button>
+              <button type="button" class="seg-btn filter-btn" data-filter="flagged" aria-pressed="false">Dudosas</button>
+            </div>
+          </div>
+
+          <div class="desktop-actions">
+            <button id="clear-btn" type="button" class="btn btn-secondary">Limpiar</button>
+            <button id="grade-btn" type="button" class="btn btn-primary">Calificar</button>
+          </div>
+        </div>
+      </section>
+
+      <section id="view-grid" class="omr-sheet" aria-label="Hoja de respuestas">
+        <div id="omr-grid" class="omr-grid"></div>
+        <div id="grid-empty-msg" class="empty-filter-msg hidden"></div>
+      </section>
+
+      <section id="view-focus" class="focus-panel hidden" aria-label="Vista pregunta a pregunta">
+        <div class="focus-header">
+          <div class="focus-title-group">
+            <h2 id="focus-q-title" class="focus-title tabular">Pregunta 1</h2>
+            <span id="focus-q-status" class="status-pill">Pendiente</span>
+          </div>
+          <button id="focus-flag-btn" type="button" class="btn btn-secondary" aria-pressed="false">
+            <span id="focus-flag-icon" aria-hidden="true"></span>
+            <span id="focus-flag-label">Marcar dudosa</span>
           </button>
-          <button id="tab-focus" class="tab-btn" role="tab" aria-selected="false">
-            <span>🎯</span> Modo Enfoque
-          </button>
         </div>
 
-        <!-- Filter Pills for Grid -->
-        <div class="tab-group" id="filter-group">
-          <button class="tab-btn active filter-btn" data-filter="all">Todas</button>
-          <button class="tab-btn filter-btn" data-filter="answered">Respondidas</button>
-          <button class="tab-btn filter-btn" data-filter="pending">Pendientes</button>
-          <button class="tab-btn filter-btn" data-filter="flagged">Marcadas 🚩</button>
+        <div id="focus-options" class="focus-options" role="radiogroup" aria-labelledby="focus-q-title"></div>
+
+        <div class="focus-nav">
+          <div class="focus-nav-buttons">
+            <button id="focus-prev-btn" type="button" class="btn btn-secondary">
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="15 18 9 12 15 6"></polyline>
+              </svg>
+              <span>Anterior</span>
+            </button>
+            <button id="focus-next-btn" type="button" class="btn btn-secondary">
+              <span>Siguiente</span>
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="9 18 15 12 9 6"></polyline>
+              </svg>
+            </button>
+          </div>
+          <p id="focus-kbd-legend" class="keyboard-legend"></p>
+          <div id="focus-minimap" class="minimap" aria-label="Mapa de preguntas"></div>
+        </div>
+      </section>
+
+      <section id="view-results" class="results-panel hidden" aria-label="Resultados">
+        <div class="results-header">
+          <div class="results-headline">
+            <h2 class="results-title">Resultados</h2>
+            <p id="results-booklet-meta" class="results-subtitle"></p>
+          </div>
+          <button id="retry-btn" type="button" class="btn btn-secondary">Reintentar</button>
         </div>
 
-        <div style="display: flex; gap: 10px;">
-          <button id="reset-answers-btn" class="btn-secondary" style="flex: 1;">🗑️ Limpiar</button>
-          <button id="grade-btn" class="btn-primary" style="flex: 2;">
-            ✨ Finalizar y Calificar
-          </button>
+        <div class="results-summary">
+          <div class="score-strip">
+            <div class="score-primary">
+              <span id="results-fraction" class="score-fraction tabular">0 de 0</span>
+              <span id="results-percent" class="score-percent tabular">0 %</span>
+            </div>
+            <p class="results-note">Solo informa aciertos del cuadernillo; no calcula puntaje ni nivel del Icfes.</p>
+          </div>
+
+          <div class="stats-strip">
+            <div class="stat-cell">
+              <span id="res-correct" class="stat-value stat-value-ok tabular">0</span>
+              <span class="stat-label">Correctas</span>
+            </div>
+            <div class="stat-cell">
+              <span id="res-wrong" class="stat-value stat-value-error tabular">0</span>
+              <span class="stat-label">Incorrectas</span>
+            </div>
+            <div class="stat-cell">
+              <span id="res-omitted" class="stat-value tabular">0</span>
+              <span class="stat-label">Sin responder</span>
+            </div>
+            <div class="stat-cell">
+              <span id="res-time" class="stat-value tabular">00:00:00</span>
+              <span class="stat-label">Tiempo</span>
+            </div>
+          </div>
         </div>
-      </div>
+
+        <div id="breakdown-block" class="results-block hidden">
+          <h3 id="breakdown-heading" class="section-heading"></h3>
+          <div class="table-scroll">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th id="breakdown-col-label">Grupo</th>
+                  <th class="col-num">Aciertos</th>
+                  <th class="col-num">Porcentaje</th>
+                </tr>
+              </thead>
+              <tbody id="breakdown-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="results-block">
+          <div class="results-block-header">
+            <h3 class="section-heading">Detalle por pregunta</h3>
+            <div id="results-filter-group" class="seg-group" role="group" aria-label="Filtrar detalle de preguntas">
+              <button type="button" class="seg-btn res-filter-btn" data-res-filter="all" aria-pressed="true">Todas</button>
+              <button type="button" class="seg-btn res-filter-btn" data-res-filter="incorrecta" aria-pressed="false">Incorrectas</button>
+              <button type="button" class="seg-btn res-filter-btn" data-res-filter="correcta" aria-pressed="false">Correctas</button>
+              <button type="button" class="seg-btn res-filter-btn" data-res-filter="omitida" aria-pressed="false">Sin responder</button>
+            </div>
+          </div>
+
+          <div class="table-scroll">
+            <table class="data-table detail-table">
+              <thead id="detail-thead"></thead>
+              <tbody id="detail-tbody"></tbody>
+            </table>
+            <div id="detail-empty-msg" class="empty-filter-msg hidden"></div>
+          </div>
+        </div>
+      </section>
     </div>
-
-    <!-- VIEW 1: GRID MODE (HOJA DE RESPUESTAS) -->
-    <section id="view-grid" class="grid-container animate-fade">
-      <!-- Question cards injected via JS -->
-    </section>
-
-    <!-- VIEW 2: FOCUS MODE (PASO A PASO) -->
-    <section id="view-focus" class="focus-container animate-fade hidden">
-      <div class="focus-header">
-        <div style="display: flex; align-items: center; gap: 10px;">
-          <span class="focus-title" id="focus-q-num">Pregunta 1</span>
-          <span id="focus-q-status" class="stat-pill">Pendiente</span>
-        </div>
-        <button id="focus-flag-btn" class="btn-secondary">🚩 Marcar</button>
-      </div>
-
-      <p class="text-muted" style="font-size: 0.88rem;">Selecciona tu opción marcando tu respuesta:</p>
-
-      <div class="focus-options-grid" id="focus-options-container">
-        <!-- Option buttons A, B, C, D injected via JS -->
-      </div>
-
-      <div class="focus-nav">
-        <div class="focus-nav-btns">
-          <button id="focus-prev-btn" class="btn-secondary" style="flex: 1;">⬅️ Anterior</button>
-          <button id="focus-next-btn" class="btn-secondary" style="flex: 1;">Siguiente ➡️</button>
-        </div>
-        <div class="mini-map" id="focus-minimap">
-          <!-- Minimap items -->
-        </div>
-      </div>
-    </section>
-
-    <!-- VIEW 3: RESULTS SECTION -->
-    <section id="view-results" class="results-card animate-fade hidden">
-      <div class="score-banner">
-        <div class="score-circle" id="score-circle-graph">
-          <div class="score-inner">
-            <span id="score-percent" class="score-val">0%</span>
-            <span class="score-lbl">Aciertos</span>
-          </div>
-        </div>
-
-        <div class="score-details">
-          <div style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px;">
-            <span id="score-badge" class="score-title-badge badge-good">Resultado Obtenido</span>
-            <span id="score-fraction" class="font-heading" style="font-size: 1.1rem; font-weight: 800;">0 de 0 correctas</span>
-          </div>
-
-          <p id="score-feedback" class="text-muted" style="font-size: 0.9rem;">
-            Aquí aparecerá la retroalimentación de tu desempeño.
-          </p>
-
-          <div class="stats-grid-4">
-            <div class="stat-card">
-              <span id="res-stat-correct" class="stat-card-val" style="color: var(--success)">0</span>
-              <span class="stat-card-lbl">Correctas</span>
-            </div>
-            <div class="stat-card">
-              <span id="res-stat-wrong" class="stat-card-val" style="color: var(--danger)">0</span>
-              <span class="stat-card-lbl">Incorrectas</span>
-            </div>
-            <div class="stat-card">
-              <span id="res-stat-omitted" class="stat-card-val" style="color: var(--text-muted)">0</span>
-              <span class="stat-card-lbl">Sin responder</span>
-            </div>
-            <div class="stat-card">
-              <span id="res-stat-time" class="stat-card-val" style="color: #38bdf8">00:00</span>
-              <span class="stat-card-lbl">Tiempo</span>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <!-- Filters & Actions for Table -->
-      <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;">
-        <h3 class="font-heading" style="font-size: 1.15rem;">Desglose por Pregunta</h3>
-
-        <div style="display: flex; gap: 8px; flex-wrap: wrap; width: 100%;">
-          <div class="tab-group" id="results-filter-group" style="flex: 1;">
-            <button class="tab-btn active res-filter-btn" data-res-filter="all">Todas</button>
-            <button class="tab-btn res-filter-btn" data-res-filter="wrong">Incorrectas ❌</button>
-            <button class="tab-btn res-filter-btn" data-res-filter="correct">Correctas ✅</button>
-          </div>
-          <button id="retry-btn" class="btn-secondary">🔄 Reintentar</button>
-        </div>
-      </div>
-
-      <!-- Results Table -->
-      <div class="table-wrapper">
-        <table class="results-table">
-          <thead>
-            <tr>
-              <th># Pregunta</th>
-              <th>Tu Respuesta</th>
-              <th>Clave Oficial</th>
-              <th>Estado</th>
-              <th>Afirmación / Competencia</th>
-            </tr>
-          </thead>
-          <tbody id="results-table-body">
-            <!-- Injected via JS -->
-          </tbody>
-        </table>
-      </div>
-    </section>
-
   </main>
 
-  <!-- Sticky Bottom Action Bar for Mobile -->
-  <div class="sticky-mobile-bar">
-    <button id="mobile-reset-btn" class="btn-secondary" style="flex: 1;">🗑️ Limpiar</button>
-    <button id="mobile-grade-btn" class="btn-primary" style="flex: 2;">
-      ✨ Calificar (<span id="mobile-ans-count">0</span>/<span id="mobile-total-count">49</span>)
+  <div id="mobile-bar" class="mobile-bar hidden">
+    <button id="mobile-clear-btn" type="button" class="btn btn-secondary">Limpiar</button>
+    <button id="mobile-grade-btn" type="button" class="btn btn-primary tabular">
+      Calificar (<span id="mobile-ans-count">0</span>/<span id="mobile-total-count">0</span>)
     </button>
   </div>
 
-  <!-- Load database script & main app logic -->
-  <script src="data.js"></script>
-  <script src="app.js"></script>
+  <dialog id="confirm-clear-dialog" class="confirm-dialog" aria-labelledby="dialog-clear-title">
+    <h2 id="dialog-clear-title" class="dialog-title">¿Limpiar este cuadernillo?</h2>
+    <p id="dialog-clear-body" class="dialog-body"></p>
+    <div class="dialog-actions">
+      <button id="dialog-cancel-btn" type="button" class="btn btn-secondary">Cancelar</button>
+      <button id="dialog-confirm-btn" type="button" class="btn btn-danger">Limpiar respuestas</button>
+    </div>
+  </dialog>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p class="footer-copy">
+        Proyecto independiente y gratuito, sin relación con el Icfes. Los cuadernillos y sus claves son publicaciones del Icfes, enlazadas desde su sitio oficial con fines académicos.
+      </p>
+      <div class="footer-meta">
+        <ul class="footer-links">
+          <li><a href="https://github.com/y0ner/saber11-evaluador" target="_blank" rel="noopener">Código fuente</a></li>
+          <li><a href="https://github.com/y0ner/saber11-evaluador/blob/main/docs/FUENTES.md" target="_blank" rel="noopener">Fuentes</a></li>
+          <li><a href="https://github.com/y0ner/saber11-evaluador/blob/main/LICENSE" target="_blank" rel="noopener">Licencia MIT</a></li>
+        </ul>
+        <p class="footer-privacy">Tus respuestas se guardan solo en este navegador.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="data/cuadernillos.js"></script>
+  <script type="module" src="assets/js/app.js"></script>
 </body>
 </html>
