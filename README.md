@@ -58,7 +58,7 @@ The dataset includes 12 booklet entries extracted from 10 official Icfes PDFs (t
 
 Answer keys, per-question option sets, statements, and CEFR levels in `data/cuadernillos.json` and `data/cuadernillos.js` are never edited by hand. [tools/extraer_claves.py](tools/extraer_claves.py) downloads each PDF from the official URL registered in [tools/fuentes.json](tools/fuentes.json), checks its SHA-256 hash, reads the answer key table at the end of the booklet, and verifies every question number and option range.
 
-Run `python3 tools/extraer_claves.py --verificar` to check whether any upstream PDF on the Icfes website changed or moved, and run the Python and Node test suites (`python3 -m unittest discover -s tests` and `node --test tests/`) to validate the extracted keys and grading logic.
+Run `python3 tools/extraer_claves.py --verificar` to check whether any upstream PDF on the Icfes website changed or moved, and run the Python and Node test suites (`python3 -m unittest discover -s tests` and `node --test tests/*.test.js`) to validate the extracted keys and grading logic.
 
 Official PDFs are not stored in this repository. Icfes terms of use (page 3 of each booklet) allow free academic use with attribution and forbid commercial distribution or transformation. Linking directly to the official URL ensures users always open the current publication: for example, in the September 2026 revision of Lectura Crítica, question 8 changed its official key from `B` to `A`.
 
@@ -94,7 +94,7 @@ If Icfes publishes a new booklet or revision, add an entry to [tools/fuentes.jso
 
 ```bash
 python3 -m unittest discover -s tests
-node --test tests/
+node --test tests/*.test.js
 ```
 
 ## Contributing

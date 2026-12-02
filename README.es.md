@@ -58,7 +58,7 @@ El conjunto actual reúne 12 entradas extraídas de 10 PDF oficiales del Icfes (
 
 Las claves de respuesta, las opciones válidas por pregunta, las afirmaciones y los niveles MCER de `data/cuadernillos.json` y `data/cuadernillos.js` nunca se editan a mano. El script [tools/extraer_claves.py](tools/extraer_claves.py) descarga cada PDF desde la URL oficial registrada en [tools/fuentes.json](tools/fuentes.json), comprueba su SHA-256, lee la tabla de respuestas correctas de las últimas páginas y valida la numeración y opciones de cada pregunta.
 
-Con `python3 tools/extraer_claves.py --verificar` se comprueba si el Icfes cambió o movió algún archivo en su sitio. Las pruebas en Python y Node (`python3 -m unittest discover -s tests` y `node --test tests/`) verifican tanto la extracción como la lógica de calificación.
+Con `python3 tools/extraer_claves.py --verificar` se comprueba si el Icfes cambió o movió algún archivo en su sitio. Las pruebas en Python y Node (`python3 -m unittest discover -s tests` y `node --test tests/*.test.js`) verifican tanto la extracción como la lógica de calificación.
 
 Los archivos PDF no se guardan en el repositorio. Los términos de uso del Icfes (página 3 de cada cuadernillo) autorizan su uso académico gratuito citando al autor y prohíben los fines de lucro y la transformación. Enlazar la URL oficial garantiza abrir siempre la versión vigente: por ejemplo, en la revisión de septiembre de 2026 de Lectura Crítica cambió la pregunta 8 y su clave pasó de `B` a `A`.
 
@@ -94,7 +94,7 @@ Si el Icfes publica una edición nueva, agrega su entrada en [tools/fuentes.json
 
 ```bash
 python3 -m unittest discover -s tests
-node --test tests/
+node --test tests/*.test.js
 ```
 
 ## Contribuir

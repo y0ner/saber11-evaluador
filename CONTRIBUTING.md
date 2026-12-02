@@ -58,7 +58,7 @@ python3 -m unittest discover -s tests
 Run the JavaScript unit tests and syntax checks:
 
 ```bash
-node --test tests/
+node --test tests/*.test.js
 node --check assets/js/app.js
 node --check assets/js/calificar.js
 node --check assets/js/almacen.js
@@ -81,5 +81,5 @@ python3 tools/extraer_claves.py --verificar
 - **Claves mal transcritas:** nunca edites a mano `data/cuadernillos.json` ni `data/cuadernillos.js`. Abre un issue indicando el identificador o título y edición del cuadernillo, el número de pregunta, el número de página del PDF donde aparece la tabla de respuestas y la URL oficial del PDF.
 - **Cuadernillos nuevos:** solo se aceptan PDF publicados en el sitio oficial del Icfes, sin subir los archivos PDF al repositorio. Agrega la entrada en `tools/fuentes.json` con su URL oficial y huella SHA-256 (`sha256sum`), regenera los datos con `python3 tools/extraer_claves.py` (requiere Python 3.10+ y `poppler-utils`) y agrega casos de prueba en `tests/test_extraer_claves.py`.
 - **Reglas de código:** HTML, CSS y módulos ES sin dependencias ni paso de compilación; cero emojis en interfaz, código y commits (los iconos son SVG en línea); español en la interfaz, los comentarios y los commits; lógica pura sin DOM probada en `tests/`; sin estimación de puntajes oficiales, niveles inventados, analítica ni recursos remotos.
-- **Pruebas:** ejecuta `python3 -m unittest discover -s tests`, `node --test tests/` y `node --check` sobre los módulos en `assets/js/`.
+- **Pruebas:** ejecuta `python3 -m unittest discover -s tests`, `node --test tests/*.test.js` y `node --check` sobre los módulos en `assets/js/`.
 - **Commits:** en español, en modo imperativo, sin prefijos, sin emojis y sin firma de IA; abre los Pull Requests contra la rama `dev`.
