@@ -23,7 +23,7 @@ archivo choca con una instrucción de un brief, gana este archivo.
 
 1. **Aislamiento:** solo los "Archivos permitidos" del brief. Si hace falta otro, se detiene y lo reporta.
 2. **Sin merge, push, rebase ni cambio de rama.**
-3. **Puede correr:** `node --check <archivo.js>`, `node --test tests/` y `python3 -m unittest discover -s tests`. No hay red: nada de `npm install`, CDN ni fuentes remotas.
+3. **Puede correr:** `node --check <archivo.js>`, `node --test tests/*.test.js` y `python3 -m unittest discover -s tests`. No hay red: nada de `npm install`, CDN ni fuentes remotas.
 4. **Sin dependencias.** HTML, CSS y JavaScript sin framework ni paso de compilación. La app debe funcionar abriendo `index.html` servido por cualquier servidor estático.
 5. **Datos:** `data/cuadernillos.json` y `data/cuadernillos.js` los genera `tools/extraer_claves.py`. **Nunca se editan a mano** ni se inventan claves, afirmaciones, puntajes o niveles.
 6. **Código completo:** sin `TODO`/`FIXME`, funciones vacías, datos de relleno ni `catch` vacíos.
@@ -43,6 +43,6 @@ archivo choca con una instrucción de un brief, gana este archivo.
 1. **[Aislamiento]** Solo cambió los archivos permitidos.
 2. **[Integridad]** Sin `TODO`, simulaciones ni errores silenciados.
 3. **[Datos]** `python3 tools/extraer_claves.py` no cambia `data/`.
-4. **[Pruebas]** `python3 -m unittest discover -s tests` y `node --test tests/` en verde.
+4. **[Pruebas]** `python3 -m unittest discover -s tests` y `node --test tests/*.test.js` en verde.
 5. **[Interfaz]** Capturas con Chrome headless a 360, 412 y 1366 px, claro y oscuro.
 6. **[Criterios]** Cada criterio del brief se puede señalar en el diff.
