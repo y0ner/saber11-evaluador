@@ -140,6 +140,15 @@ function agruparYOrdenarCuadernillos(booklets) {
   return salida;
 }
 
+function limpiarBaseLegada() {
+  if (typeof window.indexedDB?.deleteDatabase !== 'function') return;
+  try {
+    window.indexedDB.deleteDatabase('Saber11_DB');
+  } catch {
+    return;
+  }
+}
+
 document.addEventListener('DOMContentLoaded', () => {
   const storage = obtenerStorageSeguro();
 
@@ -202,13 +211,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
   // Migración del formato v1 y limpieza de la base IndexedDB obsoleta
   migrarLegado(storage, booklets);
-  if (typeof window.indexedDB?.deleteDatabase === 'function') {
-    try {
-      window.indexedDB.deleteDatabase('Saber11_DB');
-    } catch {
-      /* Ignorar si IndexedDB está deshabilitada. */
-    }
-  }
+  limpiarBaseLegada();
 
   // Referencias del DOM principal
   const introLine = document.getElementById('intro-line');
