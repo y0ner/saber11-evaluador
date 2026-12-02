@@ -83,6 +83,8 @@ ENCABEZADO_TABLA = re.compile(r"respuestas\s+correctas|Posici[oó]n", re.I)
 RUIDO = re.compile(
     r"respuestas\s+correctas|Posici[oó]n|Cuadernillo de preguntas|Prueba |M[oó]dulo |www\.icfes|Calle 26|"
     r"L[ií]neas de atenci|Tel\.|Respuesta|Afirmaci|Competencia|Dificultad|^\s*\d+\s*$", re.I)
+NUMERO_SIN_LETRA = re.compile(r"^\s*(\d{1,2})\s{2,}(\S.*\S)\s*$")
+LETRA_SOLA = re.compile(r"^\s*[A-H]\s*$")
 TABLA_EXAMEN = re.compile(r"Tabla de respuestas correctas\s*(?:-\s*)?Examen\s*(\d)", re.I)
 
 
@@ -137,14 +139,24 @@ def tabla_de_claves(pdf: Path, examen: int | None) -> tuple[dict[int, dict], int
         # Los bloques separados por líneas vacías contienen una fila y su afirmación.
         for bloque in re.split(r"\n\s*\n", bruto):
             filas, textos = [], []
+            numero_suelto, letra_suelta = None, None
             for linea in bloque.splitlines():
                 encontradas = fila(linea)
+                suelto = NUMERO_SIN_LETRA.match(linea)
                 if encontradas:
                     filas.extend(encontradas)
                     # El texto de la fila es la parte central de la afirmación: va en su lugar.
                     textos.extend(t for _, _, t, _ in encontradas if t)
+                elif suelto:
+                    numero_suelto = int(suelto.group(1))
+                    textos.append(suelto.group(2).strip())
+                elif LETRA_SOLA.match(linea):
+                    letra_suelta = linea.strip()
                 elif not RUIDO.search(linea):
                     textos.append(linea.strip())
+            # A veces la letra queda en otra línea del mismo bloque que el número.
+            if not filas and numero_suelto is not None and letra_suelta:
+                filas = [(numero_suelto, letra_suelta, "", "")]
             for numero, letra, _, nivel in filas:
                 if numero in claves:
                     continue

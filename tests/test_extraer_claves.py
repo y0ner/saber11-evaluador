@@ -31,6 +31,13 @@ class FilaDeTabla(unittest.TestCase):
     def test_opciones_hasta_h(self):
         self.assertEqual(ec.fila("     3          F           A1")[0][1], "F")
 
+    def test_numero_y_letra_en_lineas_distintas(self):
+        # Producción Pecuaria 2018, pregunta 15: la letra queda una línea arriba.
+        self.assertEqual(ec.fila("          15         reproductivos para el mejoramiento animal y la"), [])
+        self.assertEqual(ec.NUMERO_SIN_LETRA.match("          15         reproductivos para el").group(1), "15")
+        self.assertTrue(ec.LETRA_SOLA.match("                                     C"))
+        self.assertIsNone(ec.NUMERO_SIN_LETRA.match("   43"))
+
     def test_no_es_fila(self):
         self.assertEqual(ec.fila("Calle 26 N.º 69-76, Torre 2"), [])
         self.assertEqual(ec.fila("   43"), [])
